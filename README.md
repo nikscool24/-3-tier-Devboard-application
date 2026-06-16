@@ -1,25 +1,32 @@
-DevBoard – 3‑Tier Application with Reverse Proxy
-A production‑style 3‑tier application built with a React (Vite) frontend, Go backend, and PostgreSQL database, orchestrated with Docker Compose. An NGINX reverse proxy provides a single entry point and clean routing between services.
+# DevBoard – 3‑Tier Application with Reverse Proxy
 
-🚀 Features
-Frontend: React + Vite with client‑side routing and API proxy
-Backend: Go REST API exposing endpoints for projects and tasks
-Database: PostgreSQL with initialization scripts for default data
-Reverse Proxy: NGINX routes traffic
-/ → frontend
-/api → backend (with /api prefix stripped)
-Healthcheck: Postgres monitored with pg_isready before backend starts
-Persistent Storage: Named Docker volume (db-backup) for database data
+A production‑style **3‑tier application** built with **React (Vite)** frontend, **Go** backend, and **PostgreSQL** database, orchestrated using **Docker Compose**. An **NGINX reverse proxy** provides a single entry point and clean routing between services.
 
+---
 
-🛠️ Tech Stack
-Frontend: React, Vite
-Backend: Go
-Database: PostgreSQL
-Reverse Proxy: NGINX
-Containerization: Docker & Docker Compose
+## 🚀 Features
+- **Frontend**: React + Vite with client‑side routing and API proxy.
+- **Backend**: Go REST API exposing endpoints for projects and tasks.
+- **Database**: PostgreSQL with initialization scripts for default data.
+- **Reverse Proxy**: NGINX routes traffic:
+  - `/` → frontend
+  - `/api` → backend (with `/api` prefix stripped)
+- **Healthcheck**: Postgres monitored with `pg_isready` before backend starts.
+- **Persistent Storage**: Named Docker volume (`db-backup`) for database data.
 
-📂 Project Structure
+---
+
+## 🛠️ Tech Stack
+- **Frontend**: React, Vite
+- **Backend**: Go
+- **Database**: PostgreSQL
+- **Reverse Proxy**: NGINX
+- **Containerization**: Docker & Docker Compose
+
+---
+
+## 📂 Project Structure
+ 
 .
 ├── backend/              # Go API (main.go + Dockerfile)
 ├── frontend/             # React app (Vite). Serves the UI, forwards /api
