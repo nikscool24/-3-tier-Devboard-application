@@ -1,0 +1,102 @@
+# DevBoard – 3‑Tier Application with Reverse Proxy
+
+A production‑style **3‑tier application** built with **React (Vite)** frontend, **Go** backend, and **PostgreSQL** database, orchestrated using **Docker Compose**. An **NGINX reverse proxy** provides a single entry point and clean routing between services.
+
+---
+
+## 🚀 Features
+- **Frontend**: React + Vite with client‑side routing and API proxy.
+- **Backend**: Go REST API exposing endpoints for projects and tasks.
+- **Database**: PostgreSQL with initialization scripts for default data.
+- **Reverse Proxy**: NGINX routes traffic:
+  - `/` → frontend
+  - `/api` → backend (with `/api` prefix stripped)
+- **Healthcheck**: Postgres monitored with `pg_isready` before backend starts.
+- **Persistent Storage**: Named Docker volume (`db-backup`) for database data.
+
+---
+
+## 🛠️ Tech Stack
+- **Frontend**: React, Vite
+- **Backend**: Go
+- **Database**: PostgreSQL
+- **Reverse Proxy**: NGINX
+- **Containerization**: Docker & Docker Compose
+
+---
+
+## 📂 Project Structure
+.
+├── backend/              # Go backend service
+├── frontend/             # React + Vite frontend
+├── init/postgres/        # SQL init scripts for Postgres
+├── nginx.conf            # Reverse proxy configuration
+├── docker-compose.yml    # Service orchestration
+└── README.md             # Project documentation
+
+
+------------
+1. Clone the repo for Setup & Usage
+
+
+Command: git clone https://github.com/nikscool24/3-tier-Devboard-application.git
+Command: cd 3-tier-Devboard-application
+
+2. Configure environment variables
+Create a .env file in the root directory from file ".env.example"
+
+env
+POSTGRES_USER=youruser
+POSTGRES_PASSWORD=yourpassword
+POSTGRES_DB=yourdb
+POSTGRES_HOST_PORT=5432
+POSTGRES_CONTAINER_PORT=5432
+
+BACKEND_HOST_PORT=8081
+BACKEND_CONTAINER_PORT=8080
+
+FRONTEND_HOST_PORT=8080
+FRONTEND_CONTAINER_PORT=5173
+
+NGINX_HOST_PORT=80
+NGINX_CONTAINER_PORT=80
+
+
+3. Build and run
+Command: docker compose up --build
+
+4. Access the app:
+Frontend: http://localhost
+
+Backend API: http://localhost/api
+
+Database: PostgreSQL running on localhost:5432
+
+
+5. NGINX Reverse Proxy
+Routing configuration file nginx.conf which is present at root directory:
+
+http {
+  upstream frontend {
+    server frontend:5173;
+  }
+
+  upstream backend {
+    server backend:8080;
+  }
+
+  server {
+    listen 80;
+
+    location / {
+      proxy_pass http://frontend;
+    }
+
+    location /api {
+      rewrite ^/api/(.*)$ /$1 break;
+      proxy_pass http://backend;
+    }
+  }
+}
+
+
