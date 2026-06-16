@@ -27,6 +27,7 @@ A production‑style **3‑tier application** built with **React (Vite)** fronte
 
 ## 📂 Project Structure
  
+```python
 .
 ├── backend/              # Go API (main.go + Dockerfile)
 ├── frontend/             # React app (Vite). Serves the UI, forwards /api
@@ -36,6 +37,7 @@ A production‑style **3‑tier application** built with **React (Vite)** fronte
 ├── Makefile              # Short commands (make up, make down, ...)
 ├── .env.example          # Template for settings (copy to .env)
 └── README.md             # Project documentation
+```
 ------
 ⚙️ Setup & Usage
 Clone the repository
