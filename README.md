@@ -62,6 +62,8 @@ NGINX_HOST_PORT=80
 NGINX_CONTAINER_PORT=80
 
 
+* Important Note: Dockerfiles for both the frontend and backend are already present in their respective folders, and these files are used to build the images.
+
 3. Build and run
 Command: docker compose up --build
 
