@@ -50,7 +50,7 @@ cd 3-tier-Devboard-application
 2. Configure environment variables
 Create a .env file in the root directory (copy from .env.example):
 
-env
+**env
 POSTGRES_USER=youruser
 POSTGRES_PASSWORD=yourpassword
 POSTGRES_DB=yourdb
@@ -64,12 +64,16 @@ FRONTEND_HOST_PORT=8080
 FRONTEND_CONTAINER_PORT=4173
 
 NGINX_HOST_PORT=80
-NGINX_CONTAINER_PORT=80
+NGINX_CONTAINER_PORT=80**
+
+
 Note: Dockerfiles for both the frontend and backend are already present in their respective folders, and these files are used to build the images.
 
 3. Build and run
 bash
 docker compose up --build
+
+
 4. Access the app
 Frontend: http://localhost
 
@@ -82,7 +86,7 @@ Database: PostgreSQL running on localhost:5432
 Routing configuration file nginx.conf which is present at root directory:
 
 
-http {
+**http {
   upstream frontend {
     server frontend:4173;
   }
@@ -103,6 +107,4 @@ http {
       proxy_pass http://backend;
     }
   }
-}
-
-
+}**
