@@ -1,31 +1,25 @@
-# DevBoard – 3‑Tier Application with Reverse Proxy
+DevBoard – 3‑Tier Application with Reverse Proxy
+A production‑style 3‑tier application built with a React (Vite) frontend, Go backend, and PostgreSQL database, orchestrated with Docker Compose. An NGINX reverse proxy provides a single entry point and clean routing between services.
 
-A production‑style **3‑tier application** built with **React (Vite)** frontend, **Go** backend, and **PostgreSQL** database, orchestrated using **Docker Compose**. An **NGINX reverse proxy** provides a single entry point and clean routing between services.
+🚀 Features
+Frontend: React + Vite with client‑side routing and API proxy
+Backend: Go REST API exposing endpoints for projects and tasks
+Database: PostgreSQL with initialization scripts for default data
+Reverse Proxy: NGINX routes traffic
+/ → frontend
+/api → backend (with /api prefix stripped)
+Healthcheck: Postgres monitored with pg_isready before backend starts
+Persistent Storage: Named Docker volume (db-backup) for database data
 
----
 
-## 🚀 Features
-- **Frontend**: React + Vite with client‑side routing and API proxy.
-- **Backend**: Go REST API exposing endpoints for projects and tasks.
-- **Database**: PostgreSQL with initialization scripts for default data.
-- **Reverse Proxy**: NGINX routes traffic:
-  - `/` → frontend
-  - `/api` → backend (with `/api` prefix stripped)
-- **Healthcheck**: Postgres monitored with `pg_isready` before backend starts.
-- **Persistent Storage**: Named Docker volume (`db-backup`) for database data.
+🛠️ Tech Stack
+Frontend: React, Vite
+Backend: Go
+Database: PostgreSQL
+Reverse Proxy: NGINX
+Containerization: Docker & Docker Compose
 
----
-
-## 🛠️ Tech Stack
-- **Frontend**: React, Vite
-- **Backend**: Go
-- **Database**: PostgreSQL
-- **Reverse Proxy**: NGINX
-- **Containerization**: Docker & Docker Compose
-
----
-
-## 📂 Project Structure
+📂 Project Structure
 .
 ├── backend/              # Go API (main.go + Dockerfile)
 ├── frontend/             # React app (Vite). Serves the UI, forwards /api
@@ -35,22 +29,17 @@ A production‑style **3‑tier application** built with **React (Vite)** fronte
 ├── Makefile              # Short commands (make up, make down, ...)
 ├── .env.example          # Template for settings (copy to .env)
 └── README.md             # Project documentation
-
-Code
-
----
-
-## ⚙️ Setup & Usage
-
-1. Clone the repository
+------
+⚙️ Setup & Usage
+Clone the repository
 
 git clone https://github.com/nikscool24/3-tier-Devboard-application.git
 cd 3-tier-Devboard-application
 
-2. Configure environment variables
-Create a .env file in the root directory (copy from .env.example):
+-------
 
-**env
+Configure environment variables
+
 POSTGRES_USER=youruser
 POSTGRES_PASSWORD=yourpassword
 POSTGRES_DB=yourdb
@@ -64,29 +53,31 @@ FRONTEND_HOST_PORT=8080
 FRONTEND_CONTAINER_PORT=4173
 
 NGINX_HOST_PORT=80
-NGINX_CONTAINER_PORT=80**
+NGINX_CONTAINER_PORT=80
 
+------
+Note: Dockerfiles for both the frontend and backend are present in their respective folders and are used to build the images.
 
-Note: Dockerfiles for both the frontend and backend are already present in their respective folders, and these files are used to build the images.
+------
 
-3. Build and run
-bash
+Build and run
+
 docker compose up --build
 
+-------
 
-4. Access the app
+Access the app
 Frontend: http://localhost
-
 Backend API: http://localhost/api
+Database: PostgreSQL on localhost:5432
 
-Database: PostgreSQL running on localhost:5432
+-------
+
+NGINX Reverse Proxy
+Routing configuration file nginx.conf is present at the root directory:
 
 
-5. NGINX Reverse Proxy
-Routing configuration file nginx.conf which is present at root directory:
-
-
-**http {
+http {
   upstream frontend {
     server frontend:4173;
   }
@@ -107,4 +98,4 @@ Routing configuration file nginx.conf which is present at root directory:
       proxy_pass http://backend;
     }
   }
-}**
+}
