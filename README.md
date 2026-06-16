@@ -81,9 +81,10 @@ Database: PostgreSQL running on localhost:5432
 5. NGINX Reverse Proxy
 Routing configuration file nginx.conf which is present at root directory:
 
+
 http {
   upstream frontend {
-    server frontend:5173;
+    server frontend:4173;
   }
 
   upstream backend {
