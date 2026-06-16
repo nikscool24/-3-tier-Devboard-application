@@ -27,23 +27,28 @@ A production‑style **3‑tier application** built with **React (Vite)** fronte
 
 ## 📂 Project Structure
 .
-├── backend/              # Go backend service
-├── frontend/             # React + Vite frontend
-├── init/postgres/        # SQL init scripts for Postgres
+├── backend/              # Go API (main.go + Dockerfile)
+├── frontend/             # React app (Vite). Serves the UI, forwards /api
+├── init/postgres/        # Schema + example data, loaded on first start
 ├── nginx.conf            # Reverse proxy configuration
 ├── docker-compose.yml    # Service orchestration
+├── Makefile              # Short commands (make up, make down, ...)
+├── .env.example          # Template for settings (copy to .env)
 └── README.md             # Project documentation
 
+Code
 
-------------
-1. Clone the repo for Setup & Usage
+---
 
+## ⚙️ Setup & Usage
 
-Command: git clone https://github.com/nikscool24/3-tier-Devboard-application.git
-Command: cd 3-tier-Devboard-application
+1. Clone the repository
+
+git clone https://github.com/nikscool24/3-tier-Devboard-application.git
+cd 3-tier-Devboard-application
 
 2. Configure environment variables
-Create a .env file in the root directory from file ".env.example"
+Create a .env file in the root directory (copy from .env.example):
 
 env
 POSTGRES_USER=youruser
@@ -56,18 +61,16 @@ BACKEND_HOST_PORT=8081
 BACKEND_CONTAINER_PORT=8080
 
 FRONTEND_HOST_PORT=8080
-FRONTEND_CONTAINER_PORT=5173
+FRONTEND_CONTAINER_PORT=4173
 
 NGINX_HOST_PORT=80
 NGINX_CONTAINER_PORT=80
-
-
-* Important Note: Dockerfiles for both the frontend and backend are already present in their respective folders, and these files are used to build the images.
+Note: Dockerfiles for both the frontend and backend are already present in their respective folders, and these files are used to build the images.
 
 3. Build and run
-Command: docker compose up --build
-
-4. Access the app:
+bash
+docker compose up --build
+4. Access the app
 Frontend: http://localhost
 
 Backend API: http://localhost/api
